@@ -8,6 +8,7 @@ const AuthContextProvider = (props) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [authToken, setAuthToken] = useState(existingToken); //eslint-disable-line
   const [userName, setUserName] = useState("");
+  const [message, setMessage] = useState("What up");
 
   //Function to put JWT token in local storage.
   const setToken = (data) => {
@@ -21,15 +22,20 @@ const AuthContextProvider = (props) => {
       setToken(result.token);
       setIsAuthenticated(true);
       setUserName(username);
+      setMessage(result.msg);
+    } else {
+      setMessage(result.msg);
     }
   };
 
   const register = async (username, password) => {
     const result = await signup(username, password);
+    setMessage(result.msg);
     return result.success;
   };
 
   const signout = () => {
+    setMessage("What up");
     setTimeout(() => setIsAuthenticated(false), 100);
   };
 
@@ -37,6 +43,7 @@ const AuthContextProvider = (props) => {
     <AuthContext.Provider
       value={{
         isAuthenticated,
+        message,
         authenticate,
         register,
         signout,

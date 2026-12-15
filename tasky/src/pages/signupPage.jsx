@@ -9,16 +9,18 @@ const SignUpPage = () => {
   const [password, setPassword] = useState("");
   const [passwordAgain, setPasswordAgain] = useState("");
   const [registered, setRegistered] = useState(false);
+  const [message, setMessage] = useState("What up");
 
   const register = async () => {
     let passwordRegEx =
-      /^(?=.*[A-Z])(?=.*[a-z])(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
     const validPassword = passwordRegEx.test(password);
 
     if (validPassword && password === passwordAgain) {
       let result = await context.register(userName, password);
       setRegistered(result);
-    }
+      if (result === true) setMessage("Registration successful!");
+    } else setMessage(context.message);
   };
 
   if (registered === true) {
@@ -36,6 +38,8 @@ const SignUpPage = () => {
           least one uppercase letter, one lowercase letter, one number, and one
           symbol).
         </Typography>
+
+        <Typography>{message}</Typography>
 
         <TextField
           label="User name"

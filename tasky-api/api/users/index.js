@@ -27,9 +27,12 @@ router.post(
         await authenticateUser(req, res);
       }
     } catch (error) {
-      // Log the error and return a generic error message
       console.error(error);
-      res.status(500).json({ success: false, msg: "Internal server error." });
+      if (error.code === 11000) {
+        res.status(500).json({ success: false, msg: "Duplicate username." });
+      } else {
+        res.status(500).json({ success: false, msg: "Internal server error." });
+      }
     }
   }),
 );

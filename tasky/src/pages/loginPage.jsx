@@ -31,6 +31,7 @@ const LoginPage = () => {
         <Typography variant="h4">Login page</Typography>
 
         <Typography>You must log in to view the protected pages</Typography>
+        <Typography>{context.message}</Typography>
 
         <TextField
           id="username"
